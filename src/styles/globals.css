@@ -1,0 +1,263 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /*
+    Brand palette based on your logo:
+    Primary: deep red / bright red
+    Secondary: white / soft red accent
+  */
+
+  /* Primary: AST logo red */
+  --color-primary-50: 255 241 242;
+  --color-primary-100: 255 228 230;
+  --color-primary-200: 254 205 211;
+  --color-primary-300: 253 164 175;
+  --color-primary-400: 251 113 133;
+  --color-primary-500: 239 68 68;
+  --color-primary-600: 220 38 38;
+  --color-primary-700: 185 28 28;
+  --color-primary-800: 127 29 29;
+  --color-primary-900: 69 10 10;
+  --color-primary-950: 45 5 5;
+
+  /* Secondary / accent: clean white + light red */
+  --color-accent-50: 255 255 255;
+  --color-accent-100: 254 242 242;
+  --color-accent-200: 254 226 226;
+  --color-accent-400: 248 113 113;
+  --color-accent-600: 220 38 38;
+  --color-accent-700: 153 27 27;
+
+  /* Surface: white theme */
+  --color-surface-50: 255 255 255;
+  --color-surface-100: 250 250 250;
+  --color-surface-200: 245 245 245;
+  --color-surface-300: 229 229 229;
+  --color-surface-400: 163 163 163;
+
+  /* Ink: dark text */
+  --color-ink: 23 23 23;
+  --color-ink-soft: 64 64 64;
+  --color-ink-muted: 115 115 115;
+
+  --brand: rgb(var(--color-primary-600));
+  --brand-deep: rgb(var(--color-primary-900));
+  --accent: rgb(var(--color-accent-600));
+  --accent-light: rgb(var(--color-accent-100));
+  --cream: rgb(var(--color-surface-50));
+  --ink: rgb(var(--color-ink));
+
+  /* Legacy aliases */
+  --maroon: var(--brand);
+  --maroon-deep: var(--brand-deep);
+  --gold: var(--accent);
+  --gold-light: var(--accent-light);
+  --orange: var(--brand);
+  --green: var(--accent);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--ink);
+  font-feature-settings: "ss01", "cv01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: rgb(var(--color-primary-900));
+}
+
+.text-cream-50 h1,
+.text-cream-50 h2,
+.text-cream-50 h3,
+.text-cream-50 h4,
+.text-cream-50 h5,
+.text-cream-50 h6,
+.text-white h1,
+.text-white h2,
+.text-white h3,
+.text-white h4,
+.text-white h5,
+.text-white h6 {
+  color: #ffffff;
+}
+
+[class*="text-cream-50/"],
+[class*="text-cream-100/"] {
+  color: #ffffff;
+}
+
+[class*="placeholder:text-cream-100/"]::placeholder {
+  color: #ffffff;
+  opacity: 1;
+}
+
+/* Selection */
+::selection {
+  background: rgb(var(--color-primary-600));
+  color: #ffffff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--color-surface-200));
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-primary-600));
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--color-primary-800));
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 md:px-8;
+  }
+
+  .section-y {
+    @apply py-4 md:py-8;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-7 py-3 text-sm font-bold tracking-wide transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white focus:ring-primary-500;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary-600 text-white hover:bg-primary-700 shadow-soft hover:shadow-warm;
+  }
+
+  .btn-secondary {
+    @apply btn bg-white text-primary-700 border border-primary-600 hover:bg-primary-50 shadow-soft;
+  }
+
+  .btn-outline {
+    @apply btn border border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white;
+  }
+
+  .btn-ghost {
+    @apply btn text-ink hover:text-primary-600;
+  }
+
+  /* Typography */
+  .display {
+    font-family: var(--font-display), Georgia, serif;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] uppercase tracking-widest-x text-primary-700 font-semibold;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-8 bg-primary-600;
+  }
+
+  .eyebrow-center {
+    @apply text-[11px] uppercase tracking-widest-x text-primary-700 font-semibold;
+  }
+
+  /* Decorative */
+  .secondary-divider {
+    @apply relative h-px bg-gradient-to-r from-transparent via-primary-600 to-transparent;
+  }
+
+  .weave-bg {
+    @apply bg-primary-50;
+  }
+
+  /* Cards */
+  .card {
+    @apply rounded-lg bg-white border border-primary-100 shadow-soft;
+  }
+
+  /* Form */
+  .field {
+    @apply w-full rounded-xl border border-primary-100 bg-white px-4 py-3 text-ink placeholder:text-ink-muted focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-600/10 transition;
+  }
+
+  .label {
+    @apply block text-xs uppercase tracking-wider-x text-ink-soft font-semibold mb-2;
+  }
+}
+
+/* Marquee duplicate gap */
+.marquee-track > * {
+  @apply shrink-0;
+}
+
+/* Footer CTA red + white logo theme */
+.footer-cta-bg {
+  background-image:
+    linear-gradient(135deg, rgba(220, 38, 38, 0.22), transparent 42%),
+    linear-gradient(315deg, rgba(127, 29, 29, 0.18), transparent 46%);
+}
+
+/* Hide scrollbar but keep scrollable */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Loading shimmer */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgb(var(--color-surface-200)) 0%,
+    rgb(var(--color-surface-100)) 50%,
+    rgb(var(--color-surface-200)) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.5s linear infinite;
+}
+
+/* Loading spinner */
+.loading-spinner {
+  animation-duration: 1.2s;
+}
+
+.loading-dot-1 {
+  animation-delay: 0ms;
+}
+
+.loading-dot-2 {
+  animation-delay: 150ms;
+}
+
+.loading-dot-3 {
+  animation-delay: 300ms;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}

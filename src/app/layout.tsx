@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import "@/styles/globals.css";
 
 import Navbar from "@/components/Navbar";
@@ -9,18 +9,24 @@ import ScrollToTop from "@/components/ScrollToTop";
 import OpeningSpecialCard from "@/components/OpeningSpecialCard";
 import { siteConfig } from "@/data/site";
 
-const display = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+// Fonts are self-hosted (latin subset, variable weight) so the build never
+// has to download them from Google Fonts, which can fail on CI/Vercel.
+const display = localFont({
+  src: "../fonts/PlayfairDisplay-Variable-latin.woff2",
+  weight: "400 700",
+  style: "normal",
   variable: "--font-display",
   display: "swap",
+  fallback: ["Georgia", "serif"],
 });
 
-const sans = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+const sans = localFont({
+  src: "../fonts/Inter-Variable-latin.woff2",
+  weight: "300 800",
+  style: "normal",
   variable: "--font-sans",
   display: "swap",
+  fallback: ["system-ui", "Arial", "sans-serif"],
 });
 
 const ogImage =

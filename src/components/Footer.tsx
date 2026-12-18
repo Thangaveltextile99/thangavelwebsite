@@ -102,13 +102,24 @@ const bizFacts = [
 const contactItems = [
   {
     Icon: FaMapMarkerAlt,
-    render: () => (
-      <>
-        {siteConfig.address.line2},<br />
-        {siteConfig.address.city}, {siteConfig.address.state} –{" "}
-        {siteConfig.address.pincode}
-      </>
-    ),
+    render: () => {
+      const { line2, city, state, pincode, country } = siteConfig.address;
+      const splitAt = line2.lastIndexOf(", ");
+      const street = splitAt > -1 ? line2.slice(0, splitAt) : line2;
+      const area = splitAt > -1 ? line2.slice(splitAt + 2) : "";
+      return (
+        <address className="flex flex-col not-italic">
+          <span>{street},</span>
+          {area && <span>{area},</span>}
+          <span className="whitespace-nowrap">
+            {city} – {pincode},
+          </span>
+          <span>
+            {state}, {country}.
+          </span>
+        </address>
+      );
+    },
   },
   {
     Icon: FaPhoneAlt,
